@@ -84,16 +84,7 @@ export async function renderDesign(design: Design, pixelRatio = 1): Promise<HTML
     ctx.globalAlpha = el.opacity;
     if (el.type === "text") {
       drawText(ctx, el);
-    } else if (el.type === "rect") {
-      roundedPath(ctx, el, el.radius);
-      ctx.fillStyle = el.fill;
-      ctx.fill();
-    } else if (el.type === "ellipse") {
-      ctx.beginPath();
-      ctx.ellipse(el.x + el.w / 2, el.y + el.h / 2, el.w / 2, el.h / 2, 0, 0, Math.PI * 2);
-      ctx.fillStyle = el.fill;
-      ctx.fill();
-    } else {
+    } else if (el.type === "image") {
       const img = await loadImage(await resolveImage(el));
       roundedPath(ctx, el, el.radius);
       ctx.clip();
@@ -101,17 +92,16 @@ export async function renderDesign(design: Design, pixelRatio = 1): Promise<HTML
       const k = Math.max(el.w / img.naturalWidth, el.h / img.naturalHeight);
       const sw = el.w / k;
       const sh = el.h / k;
-      ctx.drawImage(
-        img,
-        (img.naturalWidth - sw) / 2,
-        (img.naturalHeight - sh) / 2,
-        sw,
-        sh,
-        el.x,
-        el.y,
-        el.w,
-        el.h,
-      );
+      ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, el.x, el.y, el.w, el.h);
+    } else {
+      if (el.type === "ellipse") {
+        ctx.beginPath();
+        ctx.ellipse(el.x + el.w / 2, el.y + el.h / 2, el.w / 2, el.h / 2, 0, 0, Math.PI * 2);
+      } else {
+        roundedPath(ctx, el, el.radius);
+      }
+      ctx.fillStyle = el.fill;
+      ctx.fill();
     }
     ctx.restore();
   }

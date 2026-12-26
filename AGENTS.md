@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- A design is plain JSON validated by `designSchema` (`src/lib/editor/types.ts`) and stored whole in `designs.data`. Why: templates, saved designs and undo history share one shape.
+- The editor draws a design twice: as DOM (`src/components/editor/DesignView.tsx`) and on a canvas for the PNG (`src/lib/editor/export.ts`). Any new element type or property must be handled in both. Why: otherwise the download differs from the screen.
+- Images in a design are same-origin: built-in photos live in `public/stock/`, uploads are referenced by storage `path` and read as blob URLs (`src/lib/editor/images.ts`). Why: a cross-origin image taints the export canvas and breaks the download.
+- Design and upload data is read and written from the browser with the signed-in user's session; RLS on `designs` and the private `design-images` bucket (folder = user id) is the access control.

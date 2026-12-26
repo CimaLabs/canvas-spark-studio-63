@@ -499,7 +499,7 @@ export function Editor({ saved }: { saved: SavedDesign }) {
                 setUserScale(null);
               }}
             >
-              <SelectTrigger aria-label="Tamaño del diseño" className="h-8 w-48 text-xs">
+              <SelectTrigger aria-label="Tamaño del diseño" className="h-8 w-60 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
